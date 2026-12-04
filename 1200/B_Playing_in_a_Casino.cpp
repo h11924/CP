@@ -1,56 +1,71 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-int main() {
+using ll = long long;
+using pii = pair<int, int>;
+using pll = pair<long long, long long>;
+using vi = vector<int>;
+using vll = vector<long long>;
+
+void fast_io() {
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
+}
+
+void solve() {
     
-    int t;
+}
+
+int main() {
+    fast_io();
+    
+    int t = 1;
     cin >> t;
     
     while (t--) {
-        int n, m;
-        cin >> n >> m;
-        
-        // Read the grid
-        vector<vector<long long>> grid(n, vector<long long>(m));
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < m; j++) {
-                cin >> grid[i][j];
-            }
+        ll n,m;
+        cin>>n>>m;
+
+        vector<vector<ll>> cols(m, vector<ll>(n));
+    for (ll i = 0; i < n; i++) {
+        for (ll j = 0; j < m; j++) {
+            cin >> cols[j][i];
+        }//here we are putting the columns in place of rows and rows in place of columns for easy computation
+    }
+
+    ll ans = 0;
+    for (ll j = 0; j < m; j++) {//travel through each column 
+        sort(cols[j].begin(), cols[j].end());//sort them 
+        for (ll i = 0; i < n; i++) {//now we are travling in the sorted row and on each appling this formula
+            ans += cols[j][i] * (2 * i - n + 1);
         }
+    }
+
+    cout << ans << "\n";
         
-        long long total = 0;
+
         
-        // Process each column independently
-        for (int j = 0; j < m; j++) {
-            vector<long long> col(n);
-            for (int i = 0; i < n; i++) {
-                col[i] = grid[i][j];
-            }
-            
-            sort(col.begin(), col.end());
-            
-            // Sum of pairwise absolute differences in sorted array
-            // For sorted s[0..n-1]:
-            // Each s[i] appears as positive i times and negative (n-1-i) times
-            long long colSum = 0;
-            for (int i = 0; i < n; i++) {
-                colSum += col[i] * (2LL * i - n + 1);
-            }
-            
-            total += colSum;
-        }
-        
-        cout << total << "\n";
     }
     
     return 0;
 }
 
+
 /*
+
 Move-Item ".\B_Playing_in_a_Casino.cpp" ".\1200\B_Playing_in_a_Casino.cpp"
-git add "1200/B_Playing_in_a_Casino.cpp"
+git add "1200/  B_Playing_in_a_Casino.cpp"
 git commit -m "B_Playing_in_a_Casino.cpp"
 git pull --rebase origin master
-git push origin master*/
+git push origin master
+
+*/
+
+/*
+Move-Item -Force ".\B_Make_Almost_Equal_With_Mod.cpp" ".\1200\B_Make_Almost_Equal_With_Mod.cpp"
+git add "1200/B_Make_Almost_Equal_With_Mod.cpp"
+git commit -m "B_Make_Almost_Equal_With_Mod.cpp"
+git pull --rebase origin master
+git push origin master
+
+*/
