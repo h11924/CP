@@ -1,4 +1,4 @@
-/*#include <bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
 
 using ll = long long;
@@ -23,40 +23,27 @@ int main() {
     cin >> t;
     
     while (t--) {
-        ll n,x,y;
-        cin>>n>>x>>y;
+        ll n, x, y;
+    cin >> n >> x >> y;
 
-        ll countx=0;
-        ll county=0;
+    // 1. Find indices divisible by BOTH x and y (they cancel out: +p[i] - p[i] = 0)
+    ll lcm = (x / __gcd(x, y)) * y;
+    ll common = n / lcm;
 
-        //so we need to see all the divisibles of 1 to n in x and y
-        //so lets put a loop and check like that??
-        for(int i=1;i<=n;i++){
-            if(i%x==0){
-                countx++;
-            }
-            if(i%y==0){
-                county++;
-            }
-            if(i&y==0 && i&x==0){
-                countx--;
-                county--;
-            }
-        }
+    // 2. Count pure '+' slots (only divisible by x) and pure '-' slots (only divisible by y)
+    ll plus_count = (n / x) - common;
+    ll minus_count = (n / y) - common;
 
-        ll ans1=0;
+    // 3. Put the 'plus_count' LARGEST numbers (n, n-1, ...) into the '+' slots
+    // Formula for sum of k largest numbers from 1..n: k * (2*n - k + 1) / 2
+    ll plus_sum = plus_count * (2 * n - plus_count + 1) / 2;
 
-        for(ll i=n;i<=countx;i--){
-            ans1+=i;
+    // 4. Put the 'minus_count' SMALLEST numbers (1, 2, ...) into the '-' slots
+    // Formula for sum of k smallest numbers from 1..n: k * (k + 1) / 2
+    ll minus_sum = minus_count * (minus_count + 1) / 2;
 
-        }
-        ll ans2=0;
-        for(ll i=1;i<=county;i++){
-            ans2+=i;
-        }
-
-        ll ans=ans1-ans2;
-        cout<<ans<<endl;
+    // 5. Maximum score = largest numbers added - smallest numbers subtracted
+    cout << plus_sum - minus_sum << "\n";
     }
     
     return 0;
@@ -65,75 +52,19 @@ int main() {
 
 /*
 
-Move-Item ".\D_Plus_Minus_Permutation.cpp" ".\1200\D_Plus_Minus_Permutation.cpp"
-git add "1200/D_Plus_Minus_Permutation.cpp"
+Move-Item -Force ".\D_Plus_Minus_Permutation.cpp" ".\1200\D_Plus_Minus_Permutation.cpp"
+git add "1200\D_Plus_Minus_Permutation.cpp"
 git commit -m "D_Plus_Minus_Permutation.cpp"
 git pull --rebase origin master
 git push origin master
 
 */
 
-#include <bits/stdc++.h>
-using namespace std;
+/*
+Move-Item -Force ".\B_Make_Almost_Equal_With_Mod.cpp" ".\1200\B_Make_Almost_Equal_With_Mod.cpp"
+git add "1200/B_Make_Almost_Equal_With_Mod.cpp"
+git commit -m "B_Make_Almost_Equal_With_Mod.cpp"
+git pull --rebase origin master
+git push origin master
 
-using ll = long long;
-using pii = pair<int, int>;
-using pll = pair<long long, long long>;
-using vi = vector<int>;
-using vll = vector<long long>;
-
-void fast_io() {
-    ios_base::sync_with_stdio(false);
-    cin.tie(NULL);
-}
-
-
-
-int main() {
-    fast_io();
-    
-    int t = 1;
-    cin >> t;
-    
-    while (t--) {
-        ll n,x,y;
-        cin>>n>>x>>y;
-
-        //ll l=lcm(x,y);
-        ll lcm=x/__gcd(x,y)*y;
-        //find the lcm of these numbers 
-        //to get the numbers we need to divide n/x and y/x
-
-        ll nox=n/x;
-        ll noy=n/y;
-
-        nox=nox-n/lcm;
-        noy=noy-n/lcm;
-
-        //so nox and noy are the final thing 
-
-        //we need to subreact lcm value from both
-        
-
-      
-        //now put all max numbers in nox 
-        /*for(ll i=n;i>n-nox;i--){
-            sum1+=i;
-        }
-        for(ll i=1;i<=noy;i++){
-            sum2+=i;
-        }*/
-
-        ll sum1=nox*(2*n-nox+1)/2;
-        ll sum2=noy*(noy+1)/2;
-
-        cout<<sum1-sum2<<endl;
-
-
-
-
-
-    }
-    
-    return 0;
-}
+*/
