@@ -12,9 +12,21 @@ void fast_io() {
     cin.tie(NULL);
 }
 
-void solve() {
-    
+bool solve(vector<ll> a, ll ans) {
+    set<ll>s;
+    for(ll i=0;i<a.size();i++){
+            ll rem=a[i]%ans;
+            s.insert(rem);
+        }
+        if(s.size()==2){
+            return true;
+        }else{
+            return false;
+        }
+
 }
+    
+
 
 int main() {
     fast_io();
@@ -24,30 +36,21 @@ int main() {
     
     while (t--) {
         ll n;
-        cin>>n;
+        cin >> n;
 
         vector<ll> a(n);
-        for(ll i=0;i<n;i++){
-            cin>>a[i];
-        }
-        ll ans=1;
-      
-        for(ll k=2;k<=1e18;k=k*2){
-            set<ll>st;
-            ll gcd=1;
-            for(ll i=0;i<n;i++){
-                gcd=a[i]%k;
-                st.insert(gcd);
-
-            }
-            if(st.size()==2){
-                ans=k;
-                break;
-                
-            }
+        for(ll i = 0; i < n; i++) {
+            cin >> a[i];
         }
 
-        cout<<ans<<endl;
+        ll ans=2;
+   
+
+        while (!solve(a, ans)) {
+            ans = ans * 2;
+        }
+
+        cout << ans << "\n";
     }
     
     return 0;
