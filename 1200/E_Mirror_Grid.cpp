@@ -1,52 +1,55 @@
-#include <iostream>
-#include <vector>
-#include <string>
-#include <algorithm>
-
+#include <bits/stdc++.h>
 using namespace std;
 
+using ll = long long;
+using pii = pair<int, int>;
+using pll = pair<long long, long long>;
+using vi = vector<int>;
+using vll = vector<long long>;
+
+void fast_io() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+}
+
 void solve() {
-    int n;
-    cin >> n;
     
-    vector<string> grid(n);
-    for (int i = 0; i < n; ++i) {
-        cin >> grid[i];
-    }
-    
-    int ans = 0;
-    
-    // We only need to iterate over the top-left quadrant of the grid
-    for (int r = 0; r < n / 2; ++r) {
-        for (int c = 0; c < (n + 1) / 2; ++c) {
-            // The four symmetric positions under 0, 90, 180, and 270 degree rotations:
-            int v1 = grid[r][c] - '0';
-            int v2 = grid[c][n - 1 - r] - '0';
-            int v3 = grid[n - 1 - r][n - 1 - c] - '0';
-            int v4 = grid[n - 1 - c][r] - '0';
-            
-            int ones = v1 + v2 + v3 + v4;
-            
-            // Cost to make all 4 elements equal (either all 0 or all 1)
-            ans += min(ones, 4 - ones);
-        }
-    }
-    
-    cout << ans << "\n";
 }
 
 int main() {
-    ios_base::sync_with_stdio(false);
-    cin.tie(NULL);
+    fast_io();
     
-    int t;
+    int t = 1;
     cin >> t;
+    
     while (t--) {
-        solve();
+        ll n;
+        cin>>n;
+
+        vector<string> a(n);
+        for (ll i = 0; i < n; i++) {
+            cin >> a[i];
+        }
+
+        ll ans=0;
+        for(ll i=0;i<n/2;i++){
+            for(ll j=0;j<(n+1)/2;j++){
+                int ones = (a[i][j] - '0')
+                         + (a[j][n - 1 - i] - '0')
+                         + (a[n - 1 - i][n - 1 - j] - '0')
+                         + (a[n - 1 - j][i] - '0');
+
+                ans += min(ones, 4 - ones);
+
+            }
+        }
+
+        cout<<ans<<endl;
     }
     
     return 0;
 }
+
 
 /*
 
@@ -56,4 +59,7 @@ git commit -m "E_Mirror_Grid.cpp"
 git pull --rebase origin master
 git push origin master
 
+1703E
+
 */
+
