@@ -39,3 +39,12 @@ git pull --rebase origin master
 git push origin master
 
 */
+
+/*
+Move-Item -Force ".\B_Make_Almost_Equal_With_Mod.cpp" ".\1200\B_Make_Almost_Equal_With_Mod.cpp"
+git add "1200/B_Make_Almost_Equal_With_Mod.cpp"
+git commit -m "B_Make_Almost_Equal_With_Mod.cpp"
+git pull --rebase origin master
+git push origin master
+
+*/
